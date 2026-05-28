@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HEALL — SET ESG Report</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700;800&family=Sora:wght@400;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EEF2F7;--surf:#FFF;--navy:#0D1B2A;--slate:#1E3A5F;
+  --t1:#0D5C46;--t2:#1D9E75;--t3:#3ECFA0;--t4:#C6F0E2;--t5:#EBF9F4;
+  --e1:#14532D;--e2:#15803D;--e3:#4ADE80;--e4:#BBF7D0;--e5:#F0FDF4;
+  --s1:#1E1B4B;--s2:#3730A3;--s3:#818CF8;--s4:#C7D2FE;--s5:#EEF2FF;
+  --g1:#78350F;--g2:#D97706;--g3:#FCD34D;--g4:#FEF3C7;--g5:#FFFBEB;
+  --red:#DC2626;--redl:#FEE2E2;--gray:#6B7280;--grayl:#F3F4F6;--graym:#E5E7EB;
+  --fth:'Noto Sans Thai',sans-serif;--fen:'Sora',sans-serif;--mono:'DM Mono',monospace;
+  --r:10px;--rsm:6px;--sh:0 1px 3px rgba(0,0,0,.08),0 4px 16px rgba(0,0,0,.05);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--fth);background:var(--bg);color:var(--navy);font-size:13px;display:flex;min-height:100vh}
+
+/* SIDEBAR */
+.sb{width:200px;background:var(--navy);flex-shrink:0;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto;z-index:100}
+.sbl{padding:16px 14px 13px;border-bottom:1px solid rgba(255,255,255,.07);display:flex;align-items:center;gap:9px}
+.sbm{width:30px;height:30px;background:linear-gradient(135deg,var(--t2),var(--t3));border-radius:7px;display:flex;align-items:center;justify-content:center;font-family:var(--fen);font-weight:700;font-size:14px;color:#fff;flex-shrink:0}
+.sbn{font-family:var(--fen);font-size:15px;font-weight:700;color:#fff}
+.sbns{font-size:8px;color:rgba(255,255,255,.3);letter-spacing:.8px;margin-top:1px}
+.sbg{padding:9px 13px 3px;font-size:7.5px;font-weight:700;color:rgba(255,255,255,.25);letter-spacing:1.2px;text-transform:uppercase}
+.sblk{display:flex;align-items:center;gap:7px;padding:6px 11px;margin:1px 6px;border-radius:5px;color:rgba(255,255,255,.42);font-size:11.5px;cursor:pointer;transition:all .12s}
+.sblk:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.8)}
+.sblk.ae{background:rgba(74,222,128,.14);color:#86EFAC;font-weight:600}
+.sblk.as{background:rgba(129,140,248,.14);color:#A5B4FC;font-weight:600}
+.sblk.ag{background:rgba(252,211,77,.12);color:#FDE68A;font-weight:600}
+.sblk.ai{background:rgba(29,158,117,.2);color:var(--t3);font-weight:600}
+.sbprog{padding:12px 14px;border-top:1px solid rgba(255,255,255,.06);margin-top:auto}
+.sbpl{font-size:8.5px;color:rgba(255,255,255,.28);margin-bottom:5px;font-weight:600;letter-spacing:.4px}
+.sbpb{height:3px;background:rgba(255,255,255,.09);border-radius:2px;overflow:hidden}
+.sbpf{height:100%;background:var(--t2);transition:width .4s;border-radius:2px}
+.sbpp{font-family:var(--mono);font-size:11px;color:var(--t3);margin-top:4px}
+
+/* MAIN */
+.main{flex:1;display:flex;flex-direction:column;min-height:100vh}
+.topbar{background:var(--surf);border-bottom:1px solid var(--graym);height:50px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;position:sticky;top:0;z-index:90}
+.tbtl{font-family:var(--fen);font-size:13.5px;font-weight:700;color:var(--navy)}
+.tbr{display:flex;gap:7px}
+.btn{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:var(--rsm);font-size:11.5px;font-weight:600;cursor:pointer;border:none;font-family:var(--fth);transition:all .12s}
+.btp{background:var(--t2);color:#fff}.btp:hover{background:var(--t1)}
+.btg{background:var(--surf);color:var(--navy);border:1.5px solid var(--graym)}.btg:hover{background:var(--grayl)}
+.ptag{font-size:8.5px;font-weight:700;padding:2px 8px;border-radius:20px;letter-spacing:.2px}
+.pt{background:var(--t5);color:var(--t1);border:1px solid var(--t4)}
+.pe{background:var(--e5);color:var(--e1);border:1px solid var(--e4)}
+.ps{background:var(--s5);color:var(--s1);border:1px solid var(--s4)}
+.pg{background:var(--g5);color:var(--g1);border:1px solid var(--g4)}
+
+/* BODY */
+.body{flex:1;padding:20px;overflow-y:auto}
+
+/* SUMMARY STRIP */
+.sumrow{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:18px}
+.sumc{background:var(--surf);border-radius:var(--r);padding:12px 14px;border:1px solid var(--graym);border-top:3px solid var(--acc,var(--t2));box-shadow:var(--sh)}
+.sumv{font-size:17px;font-weight:700;font-family:var(--mono);color:var(--navy)}
+.suml{font-size:9px;color:var(--gray);margin-top:2px}
+
+/* PILLAR TABS */
+.ptabs{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin-bottom:20px}
+.ptab{border-radius:var(--r);padding:14px 16px;cursor:pointer;border:2px solid var(--graym);background:var(--surf);transition:all .18s;position:relative;overflow:hidden}
+.ptab::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--ac,transparent);transition:opacity .2s}
+.ptab:hover{border-color:var(--ac);transform:translateY(-1px);box-shadow:var(--sh)}
+.ptab.on{border-color:var(--ac);background:var(--abg);box-shadow:0 4px 20px rgba(0,0,0,.12)}
+.ptab.on::after{opacity:1}
+.ptab-i{--ac:var(--t2);--abg:var(--t5)}.ptab-e{--ac:var(--e2);--abg:var(--e5)}.ptab-s{--ac:var(--s2);--abg:var(--s5)}.ptab-g{--ac:var(--g2);--abg:var(--g5)}
+.ptcount{position:absolute;top:10px;right:11px;font-family:var(--mono);font-size:8.5px;font-weight:500;padding:2px 6px;border-radius:10px}
+.ptab-i .ptcount{background:var(--t4);color:var(--t1)}.ptab-e .ptcount{background:var(--e4);color:var(--e1)}.ptab-s .ptcount{background:var(--s4);color:var(--s1)}.ptab-g .ptcount{background:var(--g4);color:var(--g1)}
+.pticon{font-size:20px;margin-bottom:7px}.ptlbl{font-family:var(--fen);font-size:12.5px;font-weight:700;color:var(--navy)}.ptsub{font-size:9.5px;color:var(--gray);margin-top:2px}
+
+/* PAGE */
+.pg{display:none;animation:pin .22s ease}.pg.show{display:block}
+@keyframes pin{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+/* PILLAR BANNER */
+.pbanner{display:flex;align-items:center;gap:10px;margin-bottom:16px;padding:11px 16px;border-radius:var(--r);border:1px solid}
+
+/* SECTION CARD */
+.sc{background:var(--surf);border-radius:var(--r);border:1px solid var(--graym);margin-bottom:12px;box-shadow:var(--sh);overflow:hidden;transition:box-shadow .18s}
+.sc:hover{box-shadow:0 4px 24px rgba(0,0,0,.10)}
+.sch{display:flex;align-items:center;justify-content:space-between;padding:13px 16px;cursor:pointer;user-select:none}
+.schl{display:flex;align-items:center;gap:11px}
+.scico{width:32px;height:32px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.sct{font-size:12.5px;font-weight:700;color:var(--navy)}.scs{font-size:9.5px;color:var(--gray);margin-top:1px}
+.scbdg{font-size:8px;font-weight:700;padding:2px 6px;border-radius:10px;margin-left:5px}
+.cv{font-size:10px;color:var(--gray);transition:transform .18s}.cvo{transform:rotate(180deg)}
+.scb{border-top:1px solid var(--grayl);display:none}.scb.op{display:block}
+
+/* SUB */
+.sub{border-bottom:1px solid var(--grayl)}.sub:last-child{border-bottom:none}
+.subh{display:flex;align-items:center;gap:7px;padding:9px 16px;cursor:pointer;background:var(--grayl);font-size:11px;font-weight:600;color:var(--navy);user-select:none;transition:background .12s}
+.subh:hover{background:#E5EBF2}
+.stag{font-size:7.5px;font-weight:700;padding:2px 5px;border-radius:9px}
+.treq{background:var(--redl);color:var(--red)}.tset{background:var(--g4);color:var(--g1)}.tftse{background:var(--t5);color:var(--t1)}.topt{background:var(--grayl);color:var(--gray)}
+.svcv{margin-left:auto;font-size:9.5px;color:var(--gray);transition:transform .18s}.svcvo{transform:rotate(180deg)}
+.subb{padding:14px 16px;display:none}.subb.op{display:block}
+
+/* FIELDS */
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:10px}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.fg4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.f{display:flex;flex-direction:column;gap:3px}
+.flbl{font-size:9.5px;font-weight:600;color:var(--gray);display:flex;align-items:center;gap:3px;flex-wrap:wrap}
+.flbl .req{color:var(--red)}.flbl .au{font-size:7.5px;background:var(--t5);color:var(--t1);padding:1px 3px;border-radius:2px;font-weight:700}
+.flbl .sf{font-size:7.5px;background:var(--g4);color:var(--g1);padding:1px 3px;border-radius:2px;font-weight:700}
+.f input,.f select,.f textarea{padding:6px 9px;border:1.5px solid var(--graym);border-radius:var(--rsm);font-size:11.5px;color:var(--navy);font-family:var(--fth);outline:none;background:var(--grayl);transition:all .12s}
+.f input:focus,.f select:focus{border-color:var(--t2);background:#fff;box-shadow:0 0 0 3px rgba(29,158,117,.09)}
+.f textarea{resize:vertical;min-height:56px;font-size:11px}
+.f input.calc{background:var(--t5);border-color:var(--t4);color:var(--t1);font-family:var(--mono);font-weight:600}
+
+/* PILLS */
+.pr{display:flex;flex-wrap:wrap;gap:5px;margin-top:2px}
+.pill{padding:4px 10px;border:1.5px solid var(--graym);border-radius:20px;font-size:11px;cursor:pointer;background:#fff;color:var(--navy);transition:all .1s;user-select:none}
+.pill:hover{border-color:var(--t2);background:var(--t5)}
+.pill.on{border-color:var(--t2);background:var(--t5);color:var(--t1);font-weight:600}
+.pill.oe{border-color:var(--e2);background:var(--e5);color:var(--e2);font-weight:600}
+.pill.os{border-color:var(--s2);background:var(--s5);color:var(--s2);font-weight:600}
+.pill.og{border-color:var(--g2);background:var(--g5);color:var(--g1);font-weight:600}
+
+/* YOY TABLE */
+.yoy{width:100%;border-collapse:collapse;font-size:11px;margin-top:4px}
+.yoy th{background:var(--grayl);padding:5px 8px;text-align:center;border:1px solid var(--graym);font-weight:700;color:var(--gray);font-size:8.5px;letter-spacing:.2px}
+.yoy th.l{text-align:left}
+.yoy td{border:1px solid var(--graym);padding:3px 5px}
+.yoy td.nm{padding:6px 10px;font-size:11px;font-weight:500;color:var(--navy);background:var(--grayl)}
+.yoy td.un{text-align:center;font-size:8.5px;color:var(--gray);background:#FAFAFA}
+.yi{width:100%;padding:4px 6px;border:1px solid var(--graym);border-radius:4px;font-size:11px;font-family:var(--mono);text-align:right;background:#fff;outline:none;color:var(--navy)}
+.yi:focus{border-color:var(--t2);background:var(--t5)}
+.yi.calc{background:var(--t5);color:var(--t1);font-weight:700;cursor:default}
+tr.tot td{background:var(--t5);font-weight:700}
+
+/* SCOPE CARDS */
+.scopes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px}
+.scp{border-radius:var(--rsm);padding:11px 13px;border:1.5px solid}
+.sp1{background:var(--g5);border-color:var(--g4)}.sp2{background:var(--e5);border-color:var(--e4)}.sp3{background:var(--s5);border-color:var(--s4)}
+.spL{font-size:7.5px;font-weight:700;letter-spacing:.4px;margin-bottom:3px}
+.sp1 .spL{color:var(--g1)}.sp2 .spL{color:var(--e1)}.sp3 .spL{color:var(--s1)}
+.spv{font-size:17px;font-weight:700;font-family:var(--mono);color:var(--navy)}
+.spu{font-size:9px;color:var(--gray);margin-top:2px}
+
+/* TOAST */
+#toast{position:fixed;bottom:22px;right:22px;background:var(--navy);color:#fff;padding:10px 16px;border-radius:8px;font-size:12px;z-index:999;transform:translateY(60px);transition:transform .22s;display:flex;align-items:center;gap:7px;box-shadow:0 4px 24px rgba(0,0,0,.18)}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sb">
+  <div class="sbl"><div class="sbm">H</div><div><div class="sbn">HEALL</div><div class="sbns">SET ESG REPORT</div></div></div>
+  <nav style="padding:6px 0;flex:1">
+    <div class="sbg">INFO</div>
+    <div class="sblk ai" onclick="go('i')">🏢 ข้อมูลบริษัท</div>
+    <div class="sbg" style="color:rgba(74,222,128,.45)">🌍 ENVIRONMENTAL</div>
+    <div class="sblk" onclick="go('e');sc('e0')">📋 E0 นโยบาย</div>
+    <div class="sblk" onclick="go('e');sc('e1')">⚡ E1 พลังงาน</div>
+    <div class="sblk" onclick="go('e');sc('e2')">💧 E2 น้ำ</div>
+    <div class="sblk" onclick="go('e');sc('e3')">♻️ E3 ขยะ</div>
+    <div class="sblk" onclick="go('e');sc('e4')">🌡️ E4 GHG</div>
+    <div class="sbg" style="color:rgba(129,140,248,.45)">👥 SOCIAL</div>
+    <div class="sblk" onclick="go('s');sc('s1')">👩‍⚕️ S1 แรงงาน</div>
+    <div class="sblk" onclick="go('s');sc('s2')">🏥 S2 ผู้ป่วย</div>
+    <div class="sblk" onclick="go('s');sc('s3')">🤝 S3 ชุมชน</div>
+    <div class="sbg" style="color:rgba(252,211,77,.35)">🏛 GOVERNANCE</div>
+    <div class="sblk" onclick="go('g');sc('g1')">⚖️ G1 นโยบาย CG</div>
+    <div class="sblk" onclick="go('g');sc('g2')">🏗️ G2 Board</div>
+    <div class="sblk" onclick="go('g');sc('g3')">🎯 G3 Risk</div>
+  </nav>
+  <div class="sbprog">
+    <div class="sbpl">COMPLETION</div>
+    <div class="sbpb"><div class="sbpf" id="pbar" style="width:5%"></div></div>
+    <div class="sbpp" id="ppct">5%</div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+<header class="topbar">
+  <div style="display:flex;align-items:center;gap:9px">
+    <span style="font-family:var(--fen);font-size:13.5px;font-weight:700;color:var(--navy)">SET ESG Report Generator</span>
+    <span class="ptag pt">Form 56-1 One Report</span>
+    <span class="ptag pt">GHG Protocol · TGO · GRI</span>
+  </div>
+  <div class="tbr">
+    <button class="btn btg" onclick="toast('💾','บันทึก Draft แล้วค่ะ')">💾 Save Draft</button>
+    <button class="btn btg" onclick="window.print()">🖨 Print PDF</button>
+    <button class="btn btp" onclick="gen()">⚡ Generate Report</button>
+  </div>
+</header>
+
+<div class="body">
+
+<!-- Summary -->
+<div class="sumrow">
+  <div class="sumc" style="--acc:var(--t2)"><div class="sumv" id="sghg">—</div><div class="suml">tCO₂e Scope 1+2</div></div>
+  <div class="sumc" style="--acc:var(--e2)"><div class="sumv" id="se">—</div><div class="suml">MWh พลังงาน</div></div>
+  <div class="sumc" style="--acc:#3B82F6"><div class="sumv" id="sw">—</div><div class="suml">m³ น้ำรวม</div></div>
+  <div class="sumc" style="--acc:var(--g2)"><div class="sumv" id="swa">—</div><div class="suml">kg ขยะรวม</div></div>
+  <div class="sumc" style="--acc:var(--red)"><div class="sumv" id="spct" style="color:var(--g2)">5%</div><div class="suml">Completion</div></div>
+</div>
+
+<!-- Pillar Tabs -->
+<div class="ptabs">
+  <div class="ptab ptab-i on" onclick="go('i')">
+    <div class="ptcount">8 fields</div>
+    <div class="pticon">🏢</div><div class="ptlbl">Company Info</div><div class="ptsub">ข้อมูลพื้นฐาน · หัวรายงาน</div>
+  </div>
+  <div class="ptab ptab-e" onclick="go('e')">
+    <div class="ptcount">E0–E4</div>
+    <div class="pticon">🌍</div><div class="ptlbl">Environmental</div><div class="ptsub">พลังงาน · น้ำ · ขยะ · GHG</div>
+  </div>
+  <div class="ptab ptab-s" onclick="go('s')">
+    <div class="ptcount">S1–S3</div>
+    <div class="pticon">👥</div><div class="ptlbl">Social</div><div class="ptsub">แรงงาน · ผู้ป่วย · ชุมชน</div>
+  </div>
+  <div class="ptab ptab-g" onclick="go('g')">
+    <div class="ptcount">G1–G3</div>
+    <div class="pticon">🏛</div><div class="ptlbl">Governance</div><div class="ptsub">CG · Board · Risk</div>
+  </div>
+</div>
+
+<!-- ═══ PAGE: INFO ═══ -->
+<div class="pg show" id="pg-i">
+<div class="sc" id="co">
+  <div class="sch" onclick="tsec('cob','cvcob')">
+    <div class="schl"><div class="scico" style="background:#EFF6FF">🏢</div>
+      <div><div class="sct">ข้อมูลบริษัท / สถานพยาบาล<span class="scbdg ptag pt">SET Required</span></div><div class="scs">ชื่อบริษัท · Ticker · Market · Sector · ปีรายงาน · จำนวนสาขา</div></div>
+    </div>
+    <span class="cv cvo" id="cvcob">▼</span>
+  </div>
+  <div class="scb op" id="cob">
+    <div class="sub"><div class="subh" onclick="tsub('cob1','svcob1')"><span>📋</span>ข้อมูลพื้นฐาน<span class="stag treq">SET Required</span><span class="svcv svcvo" id="svcob1">▾</span></div>
+    <div class="subb op" id="cob1">
+      <div class="fg" style="margin-bottom:10px">
+        <div class="f"><div class="flbl">ชื่อบริษัทเต็ม <span class="req">*</span></div><input id="coname" placeholder="บริษัท... จำกัด (มหาชน)" oninput="uprev()"></div>
+        <div class="f"><div class="flbl">ตัวย่อหุ้น <span class="req">*</span></div><input id="cotick" placeholder="BDMS" oninput="uprev()"></div>
+        <div class="f"><div class="flbl">Market <span class="req">*</span></div><select id="comkt" onchange="uprev()"><option>SET</option><option>mai</option></select></div>
+        <div class="f"><div class="flbl">กลุ่มอุตสาหกรรม</div><select><option>บริการ</option><option>เทคโนโลยี</option></select></div>
+        <div class="f"><div class="flbl">หมวดธุรกิจ</div><select><option>การแพทย์</option><option>โรงพยาบาล</option></select></div>
+        <div class="f"><div class="flbl">ปีที่รายงาน <span class="req">*</span></div><input id="coyr" type="number" placeholder="2568" oninput="uprev()"></div>
+        <div class="f"><div class="flbl">วันสิ้นสุดรอบบัญชี</div><input type="date" value="2025-12-31"></div>
+        <div class="f"><div class="flbl">จำนวนสาขาในขอบเขต <span class="sf">SET</span></div><input id="cobr" type="number" placeholder="82" oninput="uprev()"></div>
+      </div>
+      <div class="fg2">
+        <div class="f"><div class="flbl">มีนโยบายสิ่งแวดล้อม</div>
+          <div class="pr"><span class="pill oe" onclick="p1(this,'ep1')">✅ มี</span><span class="pill" onclick="p1(this,'ep1')">❌ ไม่มี</span></div>
+        </div>
+        <div class="f"><div class="flbl">มาตรฐาน GHG</div>
+          <div class="pr"><span class="pill oe" onclick="pm(this)">GHG Protocol</span><span class="pill oe" onclick="pm(this)">TGO</span><span class="pill" onclick="pm(this)">ISO 14001</span><span class="pill oe" onclick="pm(this)">ISAE 3410</span></div>
+        </div>
+      </div>
+    </div></div>
+  </div>
+</div>
+<!-- Preview mini -->
+<div class="sc" style="background:linear-gradient(135deg,var(--navy),var(--slate));overflow:hidden">
+  <div style="padding:18px 20px">
+    <div style="font-family:var(--fen);font-size:14px;font-weight:700;color:#fff" id="prco">ชื่อบริษัท</div>
+    <div style="font-size:9.5px;color:rgba(255,255,255,.5);margin-top:3px">รายงาน ESG · ปี <span id="pryr">2568</span> · <span id="prmkt">SET</span> · <span id="prbr">—</span> สาขา</div>
+    <div style="display:flex;gap:12px;margin-top:12px;flex-wrap:wrap">
+      <div><div style="font-size:7.5px;color:rgba(255,255,255,.3);font-weight:600;letter-spacing:.3px">GHG S1+2</div><div style="font-size:12px;color:#fff;font-weight:700;font-family:var(--mono)" id="prghg">—</div></div>
+      <div><div style="font-size:7.5px;color:rgba(255,255,255,.3);font-weight:600;letter-spacing:.3px">ENERGY</div><div style="font-size:12px;color:#fff;font-weight:700;font-family:var(--mono)" id="pre">—</div></div>
+      <div><div style="font-size:7.5px;color:rgba(255,255,255,.3);font-weight:600;letter-spacing:.3px">WATER</div><div style="font-size:12px;color:#fff;font-weight:700;font-family:var(--mono)" id="prw">—</div></div>
+      <div><div style="font-size:7.5px;color:rgba(255,255,255,.3);font-weight:600;letter-spacing:.3px">WASTE</div><div style="font-size:12px;color:#fff;font-weight:700;font-family:var(--mono)" id="prwa">—</div></div>
+    </div>
+    <div style="margin-top:14px;font-size:9px;color:rgba(255,255,255,.35)">กรอกข้อมูล E/S/G เพื่อดู report data อัปเดต realtime · สร้างโดย HEALL Platform · <span id="prdate"></span></div>
+  </div>
+</div>
+</div>
+
+<!-- ═══ PAGE: E ═══ -->
+<div class="pg" id="pg-e">
+<div class="pbanner" style="background:var(--e5);border-color:var(--e4)">
+  <span style="font-size:18px">🌍</span>
+  <div><div style="font-size:13px;font-weight:800;color:var(--e1);font-family:var(--fen)">Environmental Pillar</div>
+  <div style="font-size:9.5px;color:var(--e2)">GRI 302 · 303 · 305 · 306 · GHG Protocol · TGO Thailand · SET 56-1 Required</div></div>
+  <div style="margin-left:auto;display:flex;gap:5px;flex-wrap:wrap">
+    <span class="ptag pe">E0 นโยบาย</span><span class="ptag pe">E1 พลังงาน</span><span class="ptag pe">E2 น้ำ</span><span class="ptag pe">E3 ขยะ</span><span class="ptag pe">E4 GHG</span>
+  </div>
+</div>
+
+<!-- E0 -->
+<div class="sc" id="e0"><div class="sch" onclick="tsec('e0b','cve0')">
+  <div class="schl"><div class="scico" style="background:var(--e5)">📋</div><div><div class="sct">E0 — นโยบายและแนวปฏิบัติด้านสิ่งแวดล้อม<span class="scbdg ptag pe">SET Required</span></div><div class="scs">นโยบาย · มาตรฐาน · กรณีละเมิด · Link</div></div></div>
+  <span class="cv" id="cve0">▼</span>
+</div>
+<div class="scb" id="e0b">
+  <div class="sub"><div class="subh" onclick="tsub('e0s','sve0')"><span>📋</span>นโยบาย + มาตรฐาน<span class="stag treq">SET Required</span><span class="svcv svcvo" id="sve0">▾</span></div>
+  <div class="subb op" id="e0s">
+    <div class="fg2" style="margin-bottom:10px">
+      <div class="f"><div class="flbl">มีนโยบายด้านสิ่งแวดล้อม</div>
+        <div class="pr"><span class="pill oe" onclick="p1(this,'ep')">✅ มี</span><span class="pill" onclick="p1(this,'ep')">❌ ไม่มี</span></div></div>
+      <div class="f"><div class="flbl">ทบทวนในปีที่ผ่านมา</div>
+        <div class="pr"><span class="pill" onclick="p1(this,'er')">✅ มี</span><span class="pill oe" onclick="p1(this,'er')">❌ ไม่มี</span></div></div>
+    </div>
+    <div class="fg" style="margin-bottom:10px">
+      <div class="f"><div class="flbl">Link นโยบาย</div><input type="url" placeholder="https://..."></div>
+      <div class="f"><div class="flbl">กรณีละเมิดกฎหมาย (กรณี)</div><input type="number" value="0"></div>
+    </div>
+    <div class="f" style="margin-bottom:10px"><div class="flbl">แนวปฏิบัติที่ครอบคลุม</div>
+      <div class="pr"><span class="pill oe" onclick="pm(this)">⚡ พลังงานไฟฟ้า</span><span class="pill oe" onclick="pm(this)">⛽ น้ำมัน</span><span class="pill oe" onclick="pm(this)">☀️ พลังงานทดแทน</span><span class="pill oe" onclick="pm(this)">💧 น้ำ</span><span class="pill oe" onclick="pm(this)">♻️ ขยะ</span><span class="pill oe" onclick="pm(this)">🌡️ GHG</span></div>
+    </div>
+    <div class="f"><div class="flbl">มาตรฐานที่ปฏิบัติ</div>
+      <div class="pr"><span class="pill oe" onclick="pm(this)">GHG Protocol</span><span class="pill oe" onclick="pm(this)">TGO (อบก.)</span><span class="pill oe" onclick="pm(this)">ISAE 3410</span><span class="pill" onclick="pm(this)">ISO 14001</span><span class="pill" onclick="pm(this)">IPCC Guidelines</span></div>
+    </div>
+  </div></div>
+</div></div>
+
+<!-- E1 -->
+<div class="sc" id="e1"><div class="sch" onclick="tsec('e1b','cve1')">
+  <div class="schl"><div class="scico" style="background:#FFF7ED">⚡</div><div><div class="sct">E1 — การจัดการพลังงาน<span class="scbdg ptag pe">GRI 302</span></div><div class="scs">ปริมาณไฟฟ้า · น้ำมันแยกชนิด · ค่าใช้จ่าย · Intensity · Solar</div></div></div>
+  <span class="cv" id="cve1">▼</span>
+</div>
+<div class="scb" id="e1b">
+  <div class="sub"><div class="subh" onclick="tsub('e1a','sv1a')"><span>⚡</span>ไฟฟ้า (kWh)<span class="stag treq">SET Required</span><span class="svcv svcvo" id="sv1a">▾</span></div>
+  <div class="subb op" id="e1a">
+    <table class="yoy">
+      <tr><th class="l" style="width:42%">รายการ</th><th>2566</th><th>2567</th><th>2568 ★</th><th style="width:12%">หน่วย</th></tr>
+      <tr><td class="nm">ปริมาณไฟฟ้ารวม</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" id="e1et" placeholder="340,254,570" oninput="cE()"></td><td class="un">kWh</td></tr>
+      <tr><td class="nm">ซื้อจาก Grid</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" id="e1eg" placeholder="315,963,100" oninput="cE()"></td><td class="un">kWh</td></tr>
+      <tr><td class="nm">☀️ จากพลังงานทดแทน</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" id="e1es" placeholder="24,291,470" oninput="cE()"></td><td class="un">kWh</td></tr>
+      <tr><td class="nm">💰 ค่าไฟฟ้ารวม (บาท)</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" placeholder="1,579,815,519"></td><td class="un">บาท</td></tr>
+      <tr><td class="nm">% ค่าไฟ / รายได้</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" placeholder="1.39%"></td><td class="un">%</td></tr>
+    </table>
+  </div></div>
+  <div class="sub"><div class="subh" onclick="tsub('e1f','sv1f')"><span>⛽</span>น้ำมัน/เชื้อเพลิงแยกชนิด (ลิตร/กก.)<span class="stag treq">SET Required</span><span class="svcv" id="sv1f">▾</span></div>
+  <div class="subb" id="e1f">
+    <table class="yoy">
+      <tr><th class="l">ชนิด</th><th>2566</th><th>2567</th><th>2568 ★</th><th>หน่วย</th></tr>
+      <tr><td class="nm">⛽ Diesel</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" id="e1d" placeholder="26,516" oninput="cE()"></td><td class="un">L</td></tr>
+      <tr><td class="nm">⛽ Diesel B7</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" placeholder="2,348,106"></td><td class="un">L</td></tr>
+      <tr><td class="nm">⛽ Diesel B10</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" placeholder="18,294"></td><td class="un">L</td></tr>
+      <tr><td class="nm">⛽ Diesel B20</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" placeholder="9,126"></td><td class="un">L</td></tr>
+      <tr><td class="nm">⛽ Gasoline</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" placeholder="3,346"></td><td class="un">L</td></tr>
+      <tr><td class="nm">🔴 Fuel Oil</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" placeholder="1,860,000"></td><td class="un">L</td></tr>
+      <tr><td class="nm">🔴 LPG</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" id="e1lpg" placeholder="296,811" oninput="cE()"></td><td class="un">kg</td></tr>
+      <tr><td class="nm">🌿 Gasohol 91</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" placeholder="311,204"></td><td class="un">L</td></tr>
+      <tr><td class="nm">🌿 Gasohol 95</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" placeholder="194,137"></td><td class="un">L</td></tr>
+      <tr><td class="nm">🌿 Gasohol E20</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" placeholder="9,460"></td><td class="un">L</td></tr>
+      <tr><td class="nm">💰 ค่าน้ำมันรวม (บาท)</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" placeholder="149,464,887"></td><td class="un">บาท</td></tr>
+    </table>
+  </div></div>
+  <div class="sub"><div class="subh" onclick="tsub('e1c','sv1c')"><span>📊</span>พลังงานรวม + Intensity + Solar<span class="stag treq">SET Required</span><span class="svcv svcvo" id="sv1c">▾</span></div>
+  <div class="subb op" id="e1c">
+    <table class="yoy">
+      <tr><th class="l">ตัวชี้วัด</th><th>2566</th><th>2567</th><th>2568 ★</th><th>หน่วย</th></tr>
+      <tr class="tot"><td class="nm">พลังงานรวม (MWh) AUTO</td><td><input class="yi calc" readonly></td><td><input class="yi calc" readonly></td><td><input class="yi calc" id="e1tot" readonly></td><td class="un">MWh</td></tr>
+      <tr><td class="nm">พลังงาน / รายได้พันบาท</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" placeholder="0.00345579"></td><td class="un">MWh/พันบาท</td></tr>
+      <tr><td class="nm">☀️ % พลังงานทดแทน</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" id="e1ren"></td><td class="un">%</td></tr>
+      <tr><td class="nm">Solar Rooftop กำลังผลิต</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" placeholder="19,957 kW / 36 แห่ง"></td><td class="un">kW</td></tr>
+      <tr><td class="nm">Solar ลด GHG (tCO₂e/ปี)</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" placeholder="14,565"></td><td class="un">tCO₂e</td></tr>
+      <tr><td class="nm">เป้าหมาย Renewable</td><td colspan="2" style="background:#fafafa;font-size:9px;color:var(--gray);text-align:center">ปีฐาน 2565</td><td><input class="yi" placeholder="+15% ภายใน 2573"></td><td class="un">—</td></tr>
+    </table>
+  </div></div>
+</div></div>
+
+<!-- E2 -->
+<div class="sc" id="e2"><div class="sch" onclick="tsec('e2b','cve2')">
+  <div class="schl"><div class="scico" style="background:#EFF6FF">💧</div><div><div class="sct">E2 — การจัดการน้ำ<span class="scbdg ptag pe">GRI 303</span></div><div class="scs">น้ำแยกแหล่ง · น้ำทิ้ง · น้ำสุทธิ · ค่าใช้จ่าย · เป้าหมาย</div></div></div>
+  <span class="cv" id="cve2">▼</span>
+</div>
+<div class="scb" id="e2b">
+  <div class="sub"><div class="subh" onclick="tsub('e2a','sv2a')"><span>💧</span>ปริมาณน้ำ + น้ำทิ้ง + สุทธิ (m³)<span class="stag treq">SET Required</span><span class="svcv svcvo" id="sv2a">▾</span></div>
+  <div class="subb op" id="e2a">
+    <table class="yoy">
+      <tr><th class="l">ตัวชี้วัด</th><th>2566</th><th>2567</th><th>2568 ★</th><th>หน่วย</th></tr>
+      <tr><td class="nm">🏙️ น้ำประปา</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" id="e2tap" placeholder="3,642,524" oninput="cW()"></td><td class="un">m³</td></tr>
+      <tr><td class="nm">🌊 น้ำผิวดิน</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" id="e2sf" placeholder="42,696" oninput="cW()"></td><td class="un">m³</td></tr>
+      <tr><td class="nm">🌊 น้ำบาดาล</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" id="e2gnd" placeholder="206,842" oninput="cW()"></td><td class="un">m³</td></tr>
+      <tr class="tot"><td class="nm">รวมน้ำทั้งหมด AUTO</td><td><input class="yi calc" readonly></td><td><input class="yi calc" readonly></td><td><input class="yi calc" id="e2tot" readonly></td><td class="un">m³</td></tr>
+      <tr><td class="nm">🚰 น้ำทิ้งรวม</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" id="e2ww" placeholder="2,990,916" oninput="cW()"></td><td class="un">m³</td></tr>
+      <tr><td class="nm">✅ % น้ำทิ้งผ่านบำบัด</td><td><input class="yi" value="100"></td><td><input class="yi" value="100"></td><td><input class="yi" value="100"></td><td class="un">%</td></tr>
+      <tr class="tot"><td class="nm">น้ำสุทธิ (Net) AUTO</td><td><input class="yi calc" readonly></td><td><input class="yi calc" readonly></td><td><input class="yi calc" id="e2net" readonly></td><td class="un">m³</td></tr>
+      <tr><td class="nm">💰 ค่าน้ำรวม (บาท)</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" placeholder="50,596,808"></td><td class="un">บาท</td></tr>
+      <tr><td class="nm">น้ำ / รายได้พันบาท</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" placeholder="0.03"></td><td class="un">m³/พันบาท</td></tr>
+    </table>
+    <div class="fg2" style="margin-top:10px">
+      <div class="f"><div class="flbl">มีแผนจัดการน้ำ</div><div class="pr"><span class="pill oe" onclick="p1(this,'wp')">✅ มี</span><span class="pill" onclick="p1(this,'wp')">ไม่มี</span></div></div>
+      <div class="f"><div class="flbl">เป้าหมายลดน้ำ</div><input placeholder="ลด 10% ภายใน 2573"></div>
+    </div>
+  </div></div>
+</div></div>
+
+<!-- E3 -->
+<div class="sc" id="e3"><div class="sch" onclick="tsec('e3b','cve3')">
+  <div class="schl"><div class="scico" style="background:var(--e5)">♻️</div><div><div class="sct">E3 — การจัดการขยะและของเสีย<span class="scbdg ptag pe">GRI 306 · TH Taxonomy</span></div><div class="scs">Non-Haz / Haz · วิธีกำจัด · Reuse/Recycle · % นำกลับมาใช้</div></div></div>
+  <span class="cv" id="cve3">▼</span>
+</div>
+<div class="scb" id="e3b">
+  <div class="sub"><div class="subh" onclick="tsub('e3a','sv3a')"><span>📊</span>ปริมาณขยะ + วิธีกำจัด + Reuse/Recycle (kg)<span class="stag treq">SET Required</span><span class="svcv svcvo" id="sv3a">▾</span></div>
+  <div class="subb op" id="e3a">
+    <table class="yoy">
+      <tr><th class="l">ประเภท / วิธีกำจัด</th><th>2566</th><th>2567</th><th>2568 ★</th><th>หน่วย</th></tr>
+      <tr><td class="nm" style="font-weight:700;color:var(--e2)">Non-Hazardous รวม</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" id="e3nh" placeholder="11,509,394" oninput="cWaste()"></td><td class="un">kg</td></tr>
+      <tr><td class="nm" style="padding-left:20px">— ฝังกลบ (Landfill)</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" placeholder="9,709,459"></td><td class="un">kg</td></tr>
+      <tr><td class="nm" style="padding-left:20px">— เผาได้พลังงาน</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" placeholder="1,154,789"></td><td class="un">kg</td></tr>
+      <tr><td class="nm" style="padding-left:20px">— ♻️ Reuse</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" placeholder="139,739"></td><td class="un">kg</td></tr>
+      <tr><td class="nm" style="padding-left:20px">— ♻️ Recycle</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" placeholder="2,778,300"></td><td class="un">kg</td></tr>
+      <tr><td class="nm" style="font-weight:700;color:var(--red)">Hazardous รวม</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" id="e3h" placeholder="5,044,070" oninput="cWaste()"></td><td class="un">kg</td></tr>
+      <tr><td class="nm" style="padding-left:20px">— เผาไม่ได้พลังงาน</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" placeholder="4,639,530"></td><td class="un">kg</td></tr>
+      <tr class="tot"><td class="nm">รวมขยะทั้งหมด AUTO</td><td><input class="yi calc" readonly></td><td><input class="yi calc" readonly></td><td><input class="yi calc" id="e3tot" readonly></td><td class="un">kg</td></tr>
+      <tr><td class="nm">% Reuse+Recycle / Non-Haz</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" placeholder="25.35%"></td><td class="un">%</td></tr>
+      <tr><td class="nm">ขยะ / รายได้พันบาท</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" placeholder="0.15"></td><td class="un">kg/พันบาท</td></tr>
+    </table>
+  </div></div>
+</div></div>
+
+<!-- E4 -->
+<div class="sc" id="e4"><div class="sch" onclick="tsec('e4b','cve4')">
+  <div class="schl"><div class="scico" style="background:var(--t5)">🌡️</div><div><div class="sct">E4 — การจัดการก๊าซเรือนกระจก (GHG)<span class="scbdg ptag pe">GHG Protocol · GRI 305</span></div><div class="scs">Scope 1/2/3 · TGO Factors · Net Zero · Third-party Verification · Carbon Reduction</div></div></div>
+  <span class="cv" id="cve4">▼</span>
+</div>
+<div class="scb" id="e4b">
+  <div class="sub"><div class="subh" onclick="tsub('e4a','sv4a')"><span>📊</span>Scope Cards + ตาราง GHG<span class="stag treq">SET + FTSE Required</span><span class="svcv svcvo" id="sv4a">▾</span></div>
+  <div class="subb op" id="e4a">
+    <div style="background:var(--t5);border-radius:5px;padding:6px 10px;font-size:8.5px;color:var(--t1);margin-bottom:10px;border:1px solid var(--t4)">
+      ⚙️ TGO 2024: Diesel=2.68 kgCO₂/L · Gasoline=2.30 · LPG=2.98 kgCO₂/kg · Grid=0.4999 kgCO₂/kWh
+    </div>
+    <div class="scopes">
+      <div class="scp sp1"><div class="spL">⛽ SCOPE 1 — Direct</div><div class="spv" id="sc1">—</div><div class="spu">tCO₂e</div></div>
+      <div class="scp sp2"><div class="spL">⚡ SCOPE 2 — Grid</div><div class="spv" id="sc2">—</div><div class="spu">tCO₂e</div></div>
+      <div class="scp sp3"><div class="spL">🔗 SCOPE 3 — Value Chain</div><div class="spv" id="sc3">—</div><div class="spu">tCO₂e</div></div>
+    </div>
+    <table class="yoy">
+      <tr><th class="l">แหล่งการปล่อย</th><th>Scope</th><th>2566</th><th>2567</th><th>2568 ★</th><th>หน่วย</th></tr>
+      <tr><td class="nm">เชื้อเพลิง (Fuel combustion)</td><td class="un" style="background:var(--g5);color:var(--g1);font-weight:700">S1</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" id="gs1f" placeholder="28,899.89" oninput="cGHG()"></td><td class="un">tCO₂e</td></tr>
+      <tr><td class="nm">สารทำความเย็น (Refrigerants)</td><td class="un" style="background:var(--g5);color:var(--g1);font-weight:700">S1</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" id="gs1r" placeholder="0" oninput="cGHG()"></td><td class="un">tCO₂e</td></tr>
+      <tr><td class="nm">ไฟฟ้า Grid</td><td class="un" style="background:var(--e5);color:var(--e1);font-weight:700">S2</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" id="gs2" placeholder="158,302.92" oninput="cGHG()"></td><td class="un">tCO₂e</td></tr>
+      <tr><td class="nm">การเดินทาง</td><td class="un" style="background:var(--s5);color:var(--s1);font-weight:700">S3</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" id="gs3t" placeholder="0" oninput="cGHG()"></td><td class="un">tCO₂e</td></tr>
+      <tr><td class="nm">จัดซื้อจัดจ้าง</td><td class="un" style="background:var(--s5);color:var(--s1);font-weight:700">S3</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" id="gs3p" placeholder="0" oninput="cGHG()"></td><td class="un">tCO₂e</td></tr>
+      <tr class="tot"><td class="nm">รวม Scope 1+2 AUTO</td><td class="un" style="background:var(--t5);color:var(--t1);font-weight:700">1+2</td><td><input class="yi calc" readonly></td><td><input class="yi calc" readonly></td><td><input class="yi calc" id="gtot" readonly></td><td class="un">tCO₂e</td></tr>
+      <tr><td class="nm">GHG / พนักงาน</td><td class="un">—</td><td><input class="yi"></td><td><input class="yi"></td><td><input class="yi" placeholder="16.51"></td><td class="un">tCO₂e/คน</td></tr>
+    </table>
+  </div></div>
+  <div class="sub"><div class="subh" onclick="tsub('e4r','sv4r')"><span>🎯</span>Net Zero Target + โครงการลด GHG<span class="stag tftse">FTSE Required</span><span class="svcv" id="sv4r">▾</span></div>
+  <div class="subb" id="e4r">
+    <div class="fg">
+      <div class="f"><div class="flbl">Net Zero (S1+2) ปีเป้า</div><input placeholder="2593 (2050)"></div>
+      <div class="f"><div class="flbl">Carbon Neutral ปีเป้า</div><input placeholder="2583 (2040)"></div>
+      <div class="f"><div class="flbl">GHG ลดในปีนี้ (tCO₂e)</div><input placeholder="3,468"></div>
+      <div class="f"><div class="flbl">Solar ลด GHG (tCO₂e/ปี)</div><input placeholder="14,565"></div>
+      <div class="f"><div class="flbl">Third-party Verifier</div><input placeholder="ทูฟนอร์ด (ประเทศไทย)"></div>
+      <div class="f"><div class="flbl">CFO จาก TGO</div><div class="pr"><span class="pill oe" onclick="p1(this,'cfo')">✅ มี</span><span class="pill" onclick="p1(this,'cfo')">ไม่มี</span></div></div>
+    </div>
+  </div></div>
+</div></div>
+
+</div><!-- pg-e -->
+
+<!-- ═══ PAGE: S ═══ -->
+<div class="pg" id="pg-s">
+<div class="pbanner" style="background:var(--s5);border-color:var(--s4)">
+  <span style="font-size:18px">👥</span>
+  <div><div style="font-size:13px;font-weight:800;color:var(--s1);font-family:var(--fen)">Social Pillar</div>
+  <div style="font-size:9.5px;color:var(--s2)">GRI 401 · 403 · 404 · 405 · 413 · 416 · Labour Standards · Health & Safety</div></div>
+  <div style="margin-left:auto;display:flex;gap:5px"><span class="ptag ps">S1 แรงงาน</span><span class="ptag ps">S2 ผู้ป่วย</span><span class="ptag ps">S3 ชุมชน</span></div>
+</div>
+
+<!-- S1 -->
+<div class="sc" id="s1"><div class="sch" onclick="tsec('s1b','cvs1')">
+  <div class="schl"><div class="scico" style="background:var(--s5)">👩‍⚕️</div><div><div class="sct">S1 — แรงงาน สิทธิมนุษยชน และความเป็นธรรม<span class="scbdg ptag ps">GRI 401·403·405</span></div><div class="scs">จำนวน · แยกอายุ · แยกระดับ · ค่าตอบแทน · PVD · อบรม · ชั่วโมงงาน · อุบัติเหตุ</div></div></div>
+  <span class="cv" id="cvs1">▼</span>
+</div>
+<div class="scb" id="s1b">
+  <div class="sub"><div class="subh" onclick="tsub('s1m','svs1m')"><span>👥</span>จำนวนพนักงานรวม + เพศ<span class="stag treq">SET Required</span><span class="svcv svcvo" id="svs1m">▾</span></div>
+  <div class="subb op" id="s1m">
+    <table class="yoy">
+      <tr><th class="l">ตัวชี้วัด</th><th>2566</th><th>2567</th><th>2568 ★</th><th>หน่วย</th></tr>
+      <tr><td class="nm">พนักงานรวม</td><td><input class="yi" placeholder="36,332"></td><td><input class="yi" placeholder="36,988"></td><td><input class="yi" placeholder="36,346"></td><td class="un">คน</td></tr>
+      <tr><td class="nm">พนักงานชาย (คน / %)</td><td><input class="yi" placeholder="6,125"></td><td><input class="yi" placeholder="6,111"></td><td><input class="yi" placeholder="6,050 / 16.65%"></td><td class="un">คน</td></tr>
+      <tr><td class="nm">พนักงานหญิง (คน / %)</td><td><input class="yi" placeholder="30,207"></td><td><input class="yi" placeholder="30,877"></td><td><input class="yi" placeholder="30,296 / 83.35%"></td><td class="un">คน</td></tr>
+    </table>
+  </div></div>
+  <div class="sub"><div class="subh" onclick="tsub('s1age','svs1a')"><span>🎂</span>จำแนกตามอายุ (รวม / ชาย / หญิง)<span class="stag treq">SET Required · จากภาพ BDMS</span><span class="svcv svcvo" id="svs1a">▾</span></div>
+  <div class="subb op" id="s1age">
+    <table class="yoy">
+      <tr><th class="l">กลุ่มอายุ</th><th>ทั้งหมด (คน)</th><th>% รวม</th><th>ชาย (คน)</th><th>หญิง (คน)</th></tr>
+      <tr><td class="nm">อายุ &lt; 30 ปี</td><td><input class="yi" placeholder="10,643"></td><td><input class="yi" placeholder="29.28%"></td><td><input class="yi" placeholder="1,437"></td><td><input class="yi" placeholder="9,206"></td></tr>
+      <tr><td class="nm">อายุ 30–50 ปี</td><td><input class="yi" placeholder="21,963"></td><td><input class="yi" placeholder="60.43%"></td><td><input class="yi" placeholder="3,815"></td><td><input class="yi" placeholder="18,148"></td></tr>
+      <tr><td class="nm">อายุ &gt; 50 ปี</td><td><input class="yi" placeholder="3,740"></td><td><input class="yi" placeholder="10.29%"></td><td><input class="yi" placeholder="798"></td><td><input class="yi" placeholder="2,942"></td></tr>
+    </table>
+  </div></div>
+  <div class="sub"><div class="subh" onclick="tsub('s1lev','svs1l')"><span>🏢</span>จำแนกตามระดับตำแหน่ง<span class="stag treq">SET Required</span><span class="svcv" id="svs1l">▾</span></div>
+  <div class="subb" id="s1lev">
+    <table class="yoy">
+      <tr><th class="l">ระดับ</th><th>รวม (คน)</th><th>%</th><th>ชาย</th><th>หญิง</th></tr>
+      <tr><td class="nm">ระดับปฏิบัติการ</td><td><input class="yi" placeholder="35,006"></td><td><input class="yi" placeholder="96.31%"></td><td><input class="yi" placeholder="5,620"></td><td><input class="yi" placeholder="29,386"></td></tr>
+      <tr><td class="nm">ระดับบริหาร</td><td><input class="yi" placeholder="1,328"></td><td><input class="yi" placeholder="3.65%"></td><td><input class="yi" placeholder="421"></td><td><input class="yi" placeholder="907"></td></tr>
+      <tr><td class="nm">ผู้บริหารระดับสูง</td><td><input class="yi" placeholder="12"></td><td><input class="yi" placeholder="0.03%"></td><td><input class="yi" placeholder="9"></td><td><input class="yi" placeholder="3"></td></tr>
+    </table>
+  </div></div>
+  <div class="sub"><div class="subh" onclick="tsub('s1comp','svs1c')"><span>💰</span>ค่าตอบแทน · PVD · อบรม · ชั่วโมงงาน<span class="stag treq">SET Required</span><span class="svcv" id="svs1c">▾</span></div>
+  <div class="subb" id="s1comp">
+    <div class="fg">
+      <div class="f"><div class="flbl">ค่าตอบแทนรวม (บาท)</div><input class="yi" placeholder="26,657,671,736"></div>
+      <div class="f"><div class="flbl">เฉลี่ยต่อคน (บาท)</div><input class="yi" placeholder="733,441.69"></div>
+      <div class="f"><div class="flbl">% เข้าร่วม PVD</div><input placeholder="70.23%"></div>
+      <div class="f"><div class="flbl">นายจ้างสมทบ PVD (บาท)</div><input class="yi" placeholder="399,075,073"></div>
+      <div class="f"><div class="flbl">ชั่วโมงทำงานรวม</div><input class="yi" placeholder="108,942,097.43"></div>
+      <div class="f"><div class="flbl">ชั่วโมงอบรม (ชม./คน/ปี)</div><input placeholder="69"></div>
+      <div class="f"><div class="flbl">ค่าใช้จ่ายอบรม (บาท)</div><input class="yi" placeholder="222,572,863.56"></div>
+      <div class="f"><div class="flbl">อุบัติเหตุจนหยุดงาน (ครั้ง)</div><input type="number" placeholder="12"></div>
+    </div>
+  </div></div>
+</div></div>
+
+<!-- S2 -->
+<div class="sc" id="s2"><div class="sch" onclick="tsec('s2b','cvs2')">
+  <div class="schl"><div class="scico" style="background:var(--t5)">🏥</div><div><div class="sct">S2 — ความรับผิดชอบต่อผู้ป่วย<span class="scbdg ptag ps">GRI 416 · Healthcare</span></div><div class="scs">Satisfaction · Safety · Adverse events · JCI / HA</div></div></div>
+  <span class="cv" id="cvs2">▼</span>
+</div>
+<div class="scb" id="s2b">
+  <div style="padding:14px 16px">
+    <div class="fg">
+      <div class="f"><div class="flbl">คะแนนพึงพอใจ (/ 5.0)</div><input type="number" step="0.1" max="5" placeholder="4.6"></div>
+      <div class="f"><div class="flbl">Adverse events / 1,000 ผู้ป่วย</div><input type="number" placeholder="0.08"></div>
+      <div class="f"><div class="flbl">Accreditation</div><div class="pr"><span class="pill os" onclick="pm(this)">JCI</span><span class="pill os" onclick="pm(this)">HA Thailand</span></div></div>
+      <div class="f"><div class="flbl">ข้อร้องเรียน (ราย)</div><input type="number" placeholder="0"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- S3 -->
+<div class="sc" id="s3"><div class="sch" onclick="tsec('s3b','cvs3')">
+  <div class="schl"><div class="scico" style="background:var(--s5)">🤝</div><div><div class="sct">S3 — ความรับผิดชอบต่อชุมชน<span class="scbdg ptag ps">GRI 413</span></div><div class="scs">CSR · โครงการ · ผู้รับประโยชน์ · SDGs</div></div></div>
+  <span class="cv" id="cvs3">▼</span>
+</div>
+<div class="scb" id="s3b">
+  <div style="padding:14px 16px">
+    <div class="fg">
+      <div class="f"><div class="flbl">งบ CSR (บาท)</div><input type="number" placeholder="50,000,000"></div>
+      <div class="f"><div class="flbl">จำนวนโครงการ</div><input type="number" placeholder="28"></div>
+      <div class="f"><div class="flbl">ผู้รับประโยชน์ (คน)</div><input type="number" placeholder="250,000"></div>
+      <div class="f"><div class="flbl">SROI (x)</div><input type="number" step="0.1" placeholder="5.1"></div>
+      <div class="f"><div class="flbl">SDGs ที่สอดคล้อง</div><input placeholder="Goal 3, 4, 6, 7, 13"></div>
+    </div>
+  </div>
+</div></div>
+</div><!-- pg-s -->
+
+<!-- ═══ PAGE: G ═══ -->
+<div class="pg" id="pg-g">
+<div class="pbanner" style="background:var(--g5);border-color:var(--g4)">
+  <span style="font-size:18px">🏛</span>
+  <div><div style="font-size:13px;font-weight:800;color:var(--g1);font-family:var(--fen)">Governance Pillar</div>
+  <div style="font-size:9.5px;color:var(--g2)">CGR Score · CG Code · Anti-Corruption · Risk Management · TCFD · Supply Chain</div></div>
+  <div style="margin-left:auto;display:flex;gap:5px"><span class="ptag pg">G1 นโยบาย</span><span class="ptag pg">G2 Board</span><span class="ptag pg">G3 Risk</span></div>
+</div>
+
+<!-- G1 -->
+<div class="sc" id="g1"><div class="sch" onclick="tsec('g1b','cvg1')">
+  <div class="schl"><div class="scico" style="background:var(--g5)">⚖️</div><div><div class="sct">G1 — นโยบายการกำกับดูแลกิจการ<span class="scbdg ptag pg">CGR · CAC</span></div><div class="scs">CGR Score · Anti-Corruption · Code of Conduct · Tax Transparency</div></div></div>
+  <span class="cv" id="cvg1">▼</span>
+</div>
+<div class="scb" id="g1b">
+  <div style="padding:14px 16px">
+    <div class="fg">
+      <div class="f"><div class="flbl">CGR Score (IOD) <span class="sf">SET</span></div><select><option>5 ดาว (Excellent)</option><option>4 ดาว (Very Good)</option><option>3 ดาว (Good)</option></select></div>
+      <div class="f"><div class="flbl">CAC Anti-Corruption</div><div class="pr"><span class="pill og" onclick="p1(this,'cac')">✅ ผ่าน</span><span class="pill" onclick="p1(this,'cac')">กำลังสมัคร</span><span class="pill" onclick="p1(this,'cac')">ยังไม่สมัคร</span></div></div>
+      <div class="f"><div class="flbl">Code of Conduct</div><div class="pr"><span class="pill og" onclick="p1(this,'coc')">✅ มี</span><span class="pill" onclick="p1(this,'coc')">ไม่มี</span></div></div>
+      <div class="f"><div class="flbl">Whistleblower Policy</div><div class="pr"><span class="pill og" onclick="p1(this,'wb')">✅ มี</span><span class="pill" onclick="p1(this,'wb')">ไม่มี</span></div></div>
+      <div class="f"><div class="flbl">Supply Chain ESG</div><div class="pr"><span class="pill og" onclick="p1(this,'scg')">✅ มี</span><span class="pill" onclick="p1(this,'scg')">ไม่มี</span></div></div>
+      <div class="f"><div class="flbl">Tax Transparency</div><div class="pr"><span class="pill og" onclick="p1(this,'tx')">✅ มี</span><span class="pill" onclick="p1(this,'tx')">ไม่มี</span></div></div>
+      <div class="f"><div class="flbl">ESG Committee</div><div class="pr"><span class="pill og" onclick="p1(this,'egc')">✅ มี</span><span class="pill" onclick="p1(this,'egc')">ไม่มี</span></div></div>
+      <div class="f"><div class="flbl">เงินสนับสนุนการเมือง (฿)</div><input type="number" value="0"></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- G2 -->
+<div class="sc" id="g2"><div class="sch" onclick="tsec('g2b','cvg2')">
+  <div class="schl"><div class="scico" style="background:var(--g5)">🏗️</div><div><div class="sct">G2 — โครงสร้างกรรมการ<span class="scbdg ptag pg">GRI 102 · FTSE</span></div><div class="scs">Board size · Independence · Diversity · Meetings · Sub-committees</div></div></div>
+  <span class="cv" id="cvg2">▼</span>
+</div>
+<div class="scb" id="g2b">
+  <div style="padding:14px 16px">
+    <div class="fg" style="margin-bottom:10px">
+      <div class="f"><div class="flbl">จำนวนกรรมการ</div><input type="number" placeholder="15"></div>
+      <div class="f"><div class="flbl">% กรรมการอิสระ (≥33%)</div><input type="number" placeholder="53%"></div>
+      <div class="f"><div class="flbl">% กรรมการหญิง</div><input type="number" placeholder="27%"></div>
+      <div class="f"><div class="flbl">จำนวนประชุม/ปี</div><input type="number" placeholder="12"></div>
+      <div class="f"><div class="flbl">CEO ≠ Chairman</div><div class="pr"><span class="pill og" onclick="p1(this,'ceo')">✅ ใช่</span><span class="pill" onclick="p1(this,'ceo')">❌ ไม่ใช่</span></div></div>
+      <div class="f"><div class="flbl">Board ESG Oversight</div><div class="pr"><span class="pill og" onclick="p1(this,'besg')">✅ มี</span><span class="pill" onclick="p1(this,'besg')">ไม่มี</span></div></div>
+    </div>
+    <div class="f"><div class="flbl">คณะกรรมการชุดย่อย</div>
+      <div class="pr"><span class="pill og" onclick="pm(this)">ตรวจสอบ</span><span class="pill og" onclick="pm(this)">สรรหา/ค่าตอบแทน</span><span class="pill og" onclick="pm(this)">บริหารความเสี่ยง</span><span class="pill og" onclick="pm(this)">ความยั่งยืน/ESG</span></div>
+    </div>
+  </div>
+</div></div>
+
+<!-- G3 -->
+<div class="sc" id="g3"><div class="sch" onclick="tsec('g3b','cvg3')">
+  <div class="schl"><div class="scico" style="background:var(--g5)">🎯</div><div><div class="sct">G3 — การบริหารความเสี่ยงด้านความยั่งยืน<span class="scbdg ptag pg">TCFD · FTSE</span></div><div class="scs">Climate risk · Scenario analysis · Supply chain · Cybersecurity</div></div></div>
+  <span class="cv" id="cvg3">▼</span>
+</div>
+<div class="scb" id="g3b">
+  <div style="padding:14px 16px">
+    <div class="fg">
+      <div class="f"><div class="flbl">ESG Risks (รายการ)</div><input type="number" placeholder="18"></div>
+      <div class="f"><div class="flbl">Climate Risk Assessment</div><div class="pr"><span class="pill og" onclick="p1(this,'cra')">✅ มี</span><span class="pill" onclick="p1(this,'cra')">ไม่มี</span></div></div>
+      <div class="f"><div class="flbl">TCFD Alignment</div><div class="pr"><span class="pill" onclick="p1(this,'tcfd')">✅ ครบ</span><span class="pill og" onclick="p1(this,'tcfd')">กำลังทำ</span><span class="pill" onclick="p1(this,'tcfd')">ไม่มี</span></div></div>
+      <div class="f"><div class="flbl">Scenario Analysis (1.5°C)</div><div class="pr"><span class="pill" onclick="p1(this,'sa')">✅ มี</span><span class="pill og" onclick="p1(this,'sa')">กำลังทำ</span><span class="pill" onclick="p1(this,'sa')">ไม่มี</span></div></div>
+      <div class="f"><div class="flbl">Suppliers ประเมิน ESG (ราย)</div><input type="number" placeholder="150"></div>
+      <div class="f"><div class="flbl">Cyber Incidents</div><input type="number" value="0"></div>
+    </div>
+  </div>
+</div></div>
+</div><!-- pg-g -->
+
+</div><!-- body -->
+</div><!-- main -->
+</body>
+
+<div id="toast">✅ <span id="toastmsg">บันทึกสำเร็จ</span></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fv=id=>parseFloat($(id)?.value)||0;
+const sv=(id,v)=>{if($(id))$(id).value=v>0?v.toFixed(2):''};
+
+function go(name){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('show'));
+  $('pg-'+name).classList.add('show');
+  document.querySelectorAll('.ptab').forEach(t=>t.classList.remove('on'));
+  document.querySelector('.ptab-'+name)?.classList.add('on');
+  document.querySelectorAll('.sblk').forEach(l=>l.classList.remove('ae','as','ag','ai'));
+  uprog();
+}
+function sc(id){setTimeout(()=>{const el=$(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})},50)}
+function tsec(bid,cid){$(bid)?.classList.toggle('op');$(cid)?.classList.toggle('cvo')}
+function tsub(bid,cid){$(bid)?.classList.toggle('op');$(cid)?.classList.toggle('svcvo')}
+function p1(el,g){el.closest('.pr')?.querySelectorAll('.pill').forEach(p=>p.classList.remove('on','oe','os','og'));el.classList.add('on');uprog()}
+function pm(el){const cs=['oe','os','og'];const has=cs.some(c=>el.classList.contains(c));if(has)cs.forEach(c=>el.classList.remove(c));else{const p=$('pg-e')?.classList.contains('show')?'oe':$('pg-s')?.classList.contains('show')?'os':$('pg-g')?.classList.contains('show')?'og':'on';el.classList.add(p)}uprog()}
+function uprev(){
+  const co=$('coname')?.value,yr=$('coyr')?.value,mkt=$('comkt')?.value,br=$('cobr')?.value;
+  if($('prco')&&co)$('prco').textContent=co;
+  if($('pryr')&&yr)$('pryr').textContent=yr;
+  if($('prmkt')&&mkt)$('prmkt').textContent=mkt;
+  if($('prbr'))$('prbr').textContent=(br||'—')+' สาขา';
+  uprog();
+}
+function cE(){
+  const et=fv('e1et')/1000,d=fv('e1d')*0.00948,lpg=fv('e1lpg')*0.01344;
+  const tot=et+d+lpg;
+  sv('e1tot',tot);
+  $('se').textContent=tot>0?tot.toFixed(0):'—';
+  if($('pre'))$('pre').textContent=tot>0?tot.toFixed(0):'—';
+  const ren=fv('e1es'),etot=fv('e1et');
+  if(ren>0&&etot>0&&$('e1ren')&&!$('e1ren').value)$('e1ren').placeholder=(ren/etot*100).toFixed(2)+'%';
+  cGHG();uprog();
+}
+function cW(){
+  const tot=fv('e2tap')+fv('e2sf')+fv('e2gnd');
+  sv('e2tot',tot);
+  const net=tot-fv('e2ww');
+  sv('e2net',net>0?net:0);
+  $('sw').textContent=tot>0?tot.toFixed(0):'—';
+  if($('prw'))$('prw').textContent=tot>0?tot.toFixed(0):'—';
+  uprog();
+}
+function cWaste(){
+  const tot=fv('e3nh')+fv('e3h');
+  sv('e3tot',tot);
+  $('swa').textContent=tot>0?tot.toFixed(0):'—';
+  if($('prwa'))$('prwa').textContent=tot>0?tot.toFixed(0):'—';
+  uprog();
+}
+function cGHG(){
+  const s1=fv('gs1f')+fv('gs1r'),s2=fv('gs2'),s3=fv('gs3t')+fv('gs3p'),tot=s1+s2;
+  sv('gtot',tot);
+  if($('sc1'))$('sc1').textContent=s1>0?s1.toFixed(2):'—';
+  if($('sc2'))$('sc2').textContent=s2>0?s2.toFixed(2):'—';
+  if($('sc3'))$('sc3').textContent=s3>0?s3.toFixed(2):'—';
+  $('sghg').textContent=tot>0?tot.toFixed(2):'—';
+  if($('prghg'))$('prghg').textContent=tot>0?tot.toFixed(2):'—';
+  uprog();
+}
+function gen(){cE();cW();cWaste();cGHG();uprev();toast('✅','Generate สำเร็จ! กด 🖨 Print เพื่อ Save PDF ค่ะ')}
+function uprog(){
+  const all=document.querySelectorAll('input:not([readonly]),select');
+  let filled=0;all.forEach(i=>{if(i.value&&i.value.trim()!==''&&i.value!='0')filled++});
+  const pct=Math.min(100,Math.round(filled/all.length*100));
+  if($('pbar'))$('pbar').style.width=pct+'%';
+  if($('ppct'))$('ppct').textContent=pct+'%';
+  if($('spct'))$('spct').textContent=pct+'%';
+}
+function toast(icon,msg){
+  const t=$('toast');$('toastmsg').textContent=' '+msg;t.firstChild.textContent=icon;
+  t.style.transform='translateY(0)';setTimeout(()=>t.style.transform='translateY(60px)',3000);
+}
+document.addEventListener('DOMContentLoaded',()=>{if($('prdate'))$('prdate').textContent=new Date().toLocaleDateString('th-TH');uprog()});
+</script>
+</html>
